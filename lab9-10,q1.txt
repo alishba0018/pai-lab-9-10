@@ -1,0 +1,48 @@
+#SCRATCH
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+class SLR:
+  def __init__(self):
+    self.m=0
+    self.b=0
+  def fit(self,x,y):
+    xmean=np.mean(x)
+    ymean=np.mean(y)
+    num=np.sum((x-xmean)*(y-ymean))
+    den=np.sum((x-xmean)**2) 
+    self.m=num/den
+    self.b=ymean-(self.m*xmean)
+  def predict(self,x):
+    return self.m*x + self.b 
+  def score(self,x,y):
+    ypred=self.predict(x)
+    ymean=np.mean(y)
+    ssres=np.sum((y-ypred)**2) 
+    sstot=np.sum((y-ymean)**2)
+    r2=1-(ssres/sstot)
+    return r2
+
+simplelinear=SLR()
+x=np.array([1.1,1.3,1.5,2.0,2.2,2.9,3.0,3.2,3.2,3.7])
+y=np.array([39.0,46.0,47.0,52.0,56.0,64.0,65.0,67.0,68.0,70.0])
+simplelinear.fit(x,y)
+print("predicted salary: ",simplelinear.predict(4.5))
+print("r2 score is: ",simplelinear.score(x,y)) 
+print("slope: ",simplelinear.m)  
+print("intercept: ",simplelinear.b)
+
+#SCIKIT
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn.linear_model import LinearRegression
+x=np.array([1.1,1.3,1.5,2.0,2.2,2.9,3.0,3.2,3.2,3.7]).reshape(-1,1)
+y=np.array([39.0,46.0,47.0,52.0,56.0,64.0,65.0,67.0,68.0,70.0])
+model=LinearRegression()
+model.fit(x,y)
+test_value=np.array([[4.5]])
+prediction=model.predict(test_value)
+print("prediction is: ",prediction)
+print("r2 score is: ",model.score(x,y))
+print("slope: ",model.coef_)
+print("intercept: ",model.intercept_)
